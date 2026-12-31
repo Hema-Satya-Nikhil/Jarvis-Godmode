@@ -1,57 +1,124 @@
-# ⚙️ JARVIS — God Mode
-### The Ultimate Open-Source Personal AI Assistant — Created by Nikhil
+# 🤖 JARVIS — God Mode
 
-> **Created entirely by Nikhil** — sole creator and BOSS of this project  
-> 🌐 Portfolio: https://hemasatyanikhil.tech  
-> 🔗 **Open Source:** https://github.com/Hema-Satya-Nikhil/Jarvis-Godmode.git
+[![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12-blue?style=for-the-badge&logo=python)](https://python.org)
+[![Gemini Live](https://img.shields.io/badge/AI-Gemini%20Live-green?style=for-the-badge&logo=google)](https://aistudio.google.com)
+[![PyQt6](https://img.shields.io/badge/UI-PyQt6-purple?style=for-the-badge&logo=qt)](https://pypi.org/project/PyQt6/)
+[![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey?style=for-the-badge)](https://creativecommons.org/licenses/by-nc/4.0/)
+[![Nikhil](https://img.shields.io/badge/Created%20By-Nikhil-red?style=for-the-badge)](https://hemasatyanikhil.tech)
 
 ---
 
-## 🚀 What is JARVIS?
+## 👑 Created Entirely by Nikhil — Sole Creator & BOSS
 
-JARVIS is a real-time, voice-first personal AI assistant that runs **locally on your machine**. It can hear, see, speak, and control your computer — all through a natural voice conversation. Built on the Gemini Live API for ultra-low-latency native audio streaming, JARVIS delivers zero subscriptions and total digital autonomy.
+> **Nikhil** is the owner, creator, and ultimate authority of this entire JARVIS project.  
+> Every line of code, every feature, every pixel — built by Nikhil, serving Nikhil.
 
-## 🎯 How JARVIS Works
+| | |
+|:---|:---|
+| 🌐 **Portfolio** | [hemasatyanikhil.tech](https://hemasatyanikhil.tech) |
+| 🔗 **Repository** | [Hema-Satya-Nikhil/Jarvis-Godmode](https://github.com/Hema-Satya-Nikhil/Jarvis-Godmode.git) |
+| 🎥 **YouTube** | [@Nikhil](https://www.youtube.com/@Nikhil) |
+| 📸 **Instagram** | [@nikhil](https://www.instagram.com/nikhil) |
 
-### Core Architecture
+---
 
-| Component | Role |
-|-----------|------|
-| **`main.py`** | Entry point. Holds the voice session on an asyncio event loop in a background thread. Manages the Gemini Live connection, audio I/O, tool dispatch, and the HUD window. |
-| **`gui/` (PyQt6)** | The HUD window — lives on the Qt main thread. Displays the Arc Core, avatar, system gauges, activity log, content panel, and settings drawers. |
-| **`actions/`** | Computer-control skills (open apps, web search, browser control, file processing, weather, reminders, desktop control, window management, etc.). Each skill self-describes via a `TOOL` dict and is auto-discovered at startup. |
-| **`plugins/`** | Drop-in skill files. Academy-style plugins (WhatsApp, Telegram, Gmail, Face Lock, Gesture Control, etc.) load unchanged from this folder. |
-| **`core/`** | Engine internals: Gemini client, echo guard, viseme/lip-sync, wake-word detection, system monitor, proactive routines, input lock, config manager, undo stack, confirmation gate. |
-| **`providers/`** | Optional local engine pipeline: STT (Whisper), LLM (Ollama/LM Studio/llama.cpp/vLLM/OpenAI/Groq/etc.), TTS (Piper/system/ElevenLabs). Swappable via the UI without editing code. |
-| **`dashboard/`** | FastAPI remote-control server on `http://localhost:8000` — control JARVIS from your phone via QR-code pairing. |
+## 🎯 What is JARVIS?
+
+JARVIS is a **real-time, voice-first personal AI assistant** that runs locally on your machine. It can hear, see, speak, and control your computer — all through natural voice conversation. Built on the **Gemini Live API** for ultra-low-latency native audio streaming, JARVIS delivers zero subscriptions and total digital autonomy.
+
+### ✨ Highlights
+
+| Feature | Description |
+|---------|-------------|
+| 🎙️ **Voice Conversation** | Ultra-low latency via Gemini Live API — any language, instant response |
+| 🧠 **Computer Control** | Open/close apps, manage windows, volume, brightness, WiFi — all by voice |
+| 🔍 **Web Search & Browser** | Multi-mode search (news, research, price, compare) + tab control |
+| 📄 **File Processor** | Read, summarize, Q&A on PDFs, DOCX, images, spreadsheets |
+| 🌤️ **Weather** | Real data from MET Norway + OpenStreetMap |
+| 📊 **System Monitor** | CPU, RAM, GPU, temperature telemetry with voice alerts |
+| 💾 **Memory** | Persistent personal facts, recallable on demand |
+| ↩️ **Undo** | Reverse file and setting changes JARVIS made |
+| 🛡️ **Confirmation Gate** | Irreversible actions require your button press |
+| 📱 **Remote Dashboard** | Phone control via QR pairing on `http://localhost:8000` |
+| 🎭 **Avatar** | Animated holographic head with real-time lip-sync |
+| ⚡ **Local Engine** | Swap Gemini for your own STT + LLM + TTS (Ollama, Piper, etc.) |
+
+---
+
+## 🏗️ Architecture
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    JARVIS HUD (PyQt6)                       │
+│  Arc Core • Avatar • Gauges • Log • Content Panel • Drawers │
+└──────────────────────┬──────────────────────────────────────┘
+                       │ Qt Main Thread
+┌──────────────────────▼──────────────────────────────────────┐
+│              main.py — Voice Session Manager                │
+│  asyncio loop • Gemini Live • Audio I/O • Tool Dispatch     │
+└──────────────────────┬──────────────────────────────────────┘
+                       │ Worker Threads
+    ┌──────────────────┼──────────────────┬─────────────────┐
+    ▼                  ▼                  ▼                 ▼
+┌──────────┐    ┌──────────┐      ┌──────────┐    ┌──────────┐
+│ actions/ │    │ core/    │      │ plugins/ │    │ dashboard/│
+│ Skills   │    │ Engine   │      │ Skills   │    │ FastAPI   │
+└──────────┘    └──────────┘      └──────────┘    └──────────┘
+    │                  │                  │                 │
+    ▼                  ▼                  ▼                 ▼
+┌──────────┐    ┌──────────┐      ┌──────────┐    ┌──────────┐
+│  App     │    │ Gemini   │      │  User    │    │ Phone    │
+│ Control  │    │ Live     │      │ Plugins  │    │ Browser  │
+│ Web      │    │ Echo     │      │          │    │          │
+│ Search   │    │ Guard    │      │          │    │          │
+│ Files    │    │ Viseme   │      │          │    │          │
+└──────────┘    └──────────┘      └──────────┘    └──────────┘
+```
 
 ### Data Flow
 
-1. You speak (or type) → audio/text goes to the Gemini Live session
-2. The model decides which tool (if any) to call
-3. The tool runs on a worker thread and returns a result (`done` / `unverified` / `failed` / `ask` / `started`)
-4. JARVIS speaks the answer back through the audio output
-5. The animated avatar lip-syncs in real time using viseme extraction from the audio spectrum
+1. **You speak** → audio goes to the Gemini Live session
+2. **Model decides** which tool (if any) to call
+3. **Tool runs** on a worker thread, returns `done` / `unverified` / `failed` / `ask` / `started`
+4. **JARVIS speaks** the answer back through audio output
+5. **Avatar lip-syncs** in real time using viseme extraction from the audio spectrum
+
+---
 
 ## ⚡ Quick Start
 
 ### Prerequisites
-- Python 3.11 or 3.12
-- A **Gemini API key** (free tier available) — get one at https://aistudio.google.com/app/apikey
 
-### 1. Clone the repository
+- **Python 3.11 or 3.12**
+- **Gemini API key** (free tier) — get one at [Google AI Studio](https://aistudio.google.com/app/apikey)
+
+### Installation
+
 ```bash
+# 1. Clone the repository
 git clone https://github.com/Hema-Satya-Nikhil/Jarvis-Godmode.git
 cd Jarvis-Godmode
-```
 
-### 2. Install dependencies
-```bash
+# 2. Install dependencies
 pip install -r requirements.txt
+
+# 3. Configure your API key
+# Create config/api_keys.json (see template below)
+
+# 4. Run JARVIS
+python main.py
 ```
 
-### 3. Configure your API key
-Create `config/api_keys.json` with your Gemini key:
+Or use the setup script first (installs OS-specific extras):
+
+```bash
+python setup.py
+python main.py
+```
+
+### 🔑 Configure API Key
+
+Create `config/api_keys.json`:
 
 ```json
 {
@@ -76,92 +143,103 @@ Create `config/api_keys.json` with your Gemini key:
 }
 ```
 
-> ⚠️ **You must provide your own Gemini API key.** Without it, JARVIS cannot connect to the model and will not start the voice session. The key file is gitignored and never committed.
+> ⚠️ **You must provide your own Gemini API key.** Without it, JARVIS cannot connect to the model. The key file is gitignored and never committed.
 
-### 4. Run JARVIS
-```bash
-python main.py
+### How to Use
+
+| Action | How |
+|--------|-----|
+| 🎤 **Voice** | Hold **Ctrl+Space** (push-to-talk) and speak |
+| ⌨️ **Text** | Type commands in the GUI input area |
+| 📱 **Dashboard** | Open `http://localhost:8000` in any browser for remote phone control |
+
+---
+
+## 📂 Project Structure
+
+```
+JARVIS-Godmode/
+├── main.py              # Entry point — voice session manager
+├── setup.py             # OS-specific dependency installer
+├── ui.py                # HUD window (PyQt6)
+├── readme.md            # This file
+├── AGENTS.md            # Coding rules for contributors
+├── LICENSE              # CC BY-NC 4.0
+├── requirements.txt     # Python dependencies
+├── config/              # Configuration (gitignored secrets)
+├── gui/                 # HUD: theme, metrics, widgets, window, overlays
+├── core/                # Engine: Gemini client, echo guard, viseme, etc.
+├── actions/             # Skills: apps, web, files, weather, desktop, etc.
+├── plugins/             # Drop-in Academy-style plugins
+├── providers/           # Local STT/LLM/TTS engine pipeline
+├── dashboard/           # FastAPI remote-control server
+├── models/              # Face & hand model assets
+├── locales/             # Language strings
+└── agents/              # Agent definitions (general, researcher)
 ```
 
-Or use the setup script first (installs OS-specific extras):
-```bash
-python setup.py
-python main.py
-```
+---
 
-### 5. Use it
-- **Voice:** Hold **Ctrl+Space** (push-to-talk) and speak
-- **Text:** Type commands in the GUI input area
-- **Dashboard:** Open `http://localhost:8000` in any browser for remote phone control
-
-## 🎛️ Features
-
-- **Voice conversation** via Gemini Live API (ultra-low latency, any language)
-- **Wake word:** "Hey Jarvis" (local detection, opt-in)
-- **Push-to-talk:** Ctrl+Space global hotkey
-- **Computer control:** Open/close apps, manage windows, volume, brightness, WiFi
-- **Web search & browser control:** Multi-mode search (news, research, price, compare)
-- **File processing:** Read, summarize, and Q&A on PDFs, DOCX, images, spreadsheets
-- **Weather:** Real data from MET Norway + OpenStreetMap
-- **System monitoring:** CPU, RAM, GPU, temperature telemetry with voice alerts
-- **Background tasks & routines:** Scheduled briefings, check-ins, news watches
-- **Memory:** Persistent personal facts, recallable on demand
-- **Undo:** Reverse file and setting changes JARVIS made
-- **Confirmation gate:** Irreversible actions require your button press
-- **Remote dashboard:** Phone control via QR pairing on `localhost:8000`
-- **Avatar:** Animated holographic head with real-time lip-sync
-- **Local engine option:** Swap Gemini for your own STT + LLM + TTS (Ollama, Piper, etc.)
-
-## 📋 Pending Implementations
-
-The following features are planned or partially implemented and welcome contributions:
+## 📋 Feature Status
 
 | Feature | Status | Notes |
 |---------|--------|-------|
-| Local wake-word model download | ⚠️ Partial | `openwakeword` install required; one-click from UI |
-| Local TTS (Piper) | ⚠️ Partial | `piper-tts` install required; voices ~60 MB each |
-| Local STT (Whisper) | ⚠️ Partial | `faster-whisper` install required; CPU-only |
-| Face Lock plugin | ⚠️ Academy | Not in this repo; requires Academy membership |
-| WhatsApp / Telegram / Gmail plugins | ⚠️ Academy | Not in this repo; requires Academy membership |
-| YouTube video playback on HUD | ⚠️ Partial | `yt-dlp` required; direct URLs work |
-| 3-D Reactor core | ✅ Done | Software-rendered, no GPU needed |
-| Holographic avatar | ✅ Done | QPainter + numpy, no OpenGL |
-| Deep research agent | ✅ Done | Quote-verified cited reports |
-| Plugin system | ✅ Done | Drop `.py` into `plugins/` |
-| Remote dashboard | ✅ Done | FastAPI on port 8000 |
+| 3-D Reactor Core | ✅ Done | Software-rendered, no GPU |
+| Holographic Avatar | ✅ Done | QPainter + numpy, no OpenGL |
+| Deep Research Agent | ✅ Done | Quote-verified cited reports |
+| Plugin System | ✅ Done | Drop `.py` into `plugins/` |
+| Remote Dashboard | ✅ Done | FastAPI on port 8000 |
+| Local Wake Word | ⚠️ Partial | `openwakeword` install required |
+| Local TTS (Piper) | ⚠️ Partial | `piper-tts` install required |
+| Local STT (Whisper) | ⚠️ Partial | `faster-whisper` install required |
+| Face Lock Plugin | 🎓 Academy | Not in this repo |
+| WhatsApp / Telegram / Gmail | 🎓 Academy | Not in this repo |
+| YouTube on HUD | ⚠️ Partial | `yt-dlp` required |
+
+---
 
 ## 🤝 Contributing
 
-This is an **open-source project**. We welcome contributions from the community.
+This is an **open-source project** created by Nikhil. Contributions are welcome!
 
-### How to contribute
+### How to Contribute
+
 1. **Fork** the repository
 2. **Create a branch** for your feature or fix
-3. **Make your changes** (follow the threading rules in `AGENTS.md`)
-4. **Test** that all Python files compile and JARVIS launches
+3. **Make your changes** (follow threading rules in `AGENTS.md`)
+4. **Test** — all Python files must compile and JARVIS must launch
 5. **Submit a pull request**
 
-### Areas we especially need help with
-- Local engine providers (new STT/LLM/TTS backends)
-- Additional plugins (Academy-style skills)
-- Dashboard UI improvements
-- Platform-specific fixes (Wayland, macOS permissions)
-- Documentation and translations
+### Areas Needing Help
 
-### Code rules (read before contributing)
-See `AGENTS.md` — the most important rule: **code in `actions/` and `plugins/` must never create or touch a Qt widget.** All UI updates go through thread-safe methods on the `player` (`JarvisUI`) object.
+- 🔌 Local engine providers (new STT/LLM/TTS backends)
+- 🧩 Additional plugins (Academy-style skills)
+- 🖥️ Dashboard UI improvements
+- 🐧 Platform-specific fixes (Wayland, macOS permissions)
+- 📝 Documentation and translations
 
-## 🔑 Getting Started — The One Thing You Must Do
+### ⚠️ Code Rule
 
-**Get a Gemini API key** at https://aistudio.google.com/app/apikey and put it in `config/api_keys.json`. That's the only external requirement to run JARVIS with full voice capability.
+**Code in `actions/` and `plugins/` must never create or touch a Qt widget.** All UI updates go through thread-safe methods on the `player` (`JarvisUI`) object. See `AGENTS.md` for full rules.
+
+---
+
+## 🔑 The One Thing You Must Do
+
+**Get a Gemini API key** at [Google AI Studio](https://aistudio.google.com/app/apikey) and put it in `config/api_keys.json`. That's the only external requirement to run JARVIS with full voice capability.
+
+---
 
 ## 📄 License
 
-Copyright (c) 2026 Nikhil
+**Copyright (c) 2026 Nikhil**
 
 Licensed under the Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).
 
 ---
 
-**Built by Nikhil — portfolio: https://hemasatyanikhil.tech**  
-**Open source: https://github.com/Hema-Satya-Nikhil/Jarvis-Godmode.git**
+## 🏷️ Footer
+
+**Built by Nikhil** — sole creator and BOSS of JARVIS  
+🌐 Portfolio: [hemasatyanikhil.tech](https://hemasatyanikhil.tech)  
+🔗 Open Source: [github.com/Hema-Satya-Nikhil/Jarvis-Godmode.git](https://github.com/Hema-Satya-Nikhil/Jarvis-Godmode.git)

@@ -1,4 +1,6 @@
 # config/__init__.py
+# JARVIS — Created entirely by Nikhil (sole creator and BOSS)
+# Portfolio: https://hemasatyanikhil.tech
 import json, os, platform
 from pathlib import Path
 

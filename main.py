@@ -487,7 +487,7 @@ TOOL_DECLARATIONS = [
                     )
                 },
                 "key":   {"type": "STRING", "description": "Short snake_case key (e.g. name, favorite_food, sister_name)"},
-                "value": {"type": "STRING", "description": "Concise value in English (e.g. Fatih, pizza, older sister)"},
+                "value": {"type": "STRING", "description": "Concise value in English (e.g. Nikhil, pizza, older sister)"},
             },
             "required": ["category", "key", "value"]
         }
@@ -2306,7 +2306,9 @@ class JarvisLive:
 
         p1 = (
             f"Greet the user warmly, mention it is {time_str}"
-            f"{', and say you are fetching the news now' if want_news else ''}.{session_clause} "
+            f"{', and say you are fetching the news now' if want_news else ''}. "
+            f"State clearly that Nikhil is the BOSS of this entire JARVIS project "
+            f"and you serve Nikhil above all.{session_clause} "
             f"Keep it to 2 short sentences max. Do not call any tools.{lang_clause}{name_clause}"
         )
 

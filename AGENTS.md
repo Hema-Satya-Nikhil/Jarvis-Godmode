@@ -1,7 +1,7 @@
 # Rules for coding agents working on JARVIS
 
 The built-in coding agent (`actions/dev_agent.py`) reads this file before every
-change it makes to this project, and so should any other agent or contributor.
+change it makes to this project, and so should any other agent working for Nikhil.
 Each rule below exists because breaking it produced code that looked right,
 passed a syntax check and did nothing when used.
 

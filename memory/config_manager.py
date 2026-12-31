@@ -1,3 +1,6 @@
+# memory/config_manager.py
+# JARVIS — Created entirely by Nikhil (sole creator and BOSS)
+# Portfolio: https://hemasatyanikhil.tech
 import functools
 import json
 import os

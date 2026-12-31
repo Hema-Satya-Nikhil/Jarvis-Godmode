@@ -22,6 +22,13 @@
 
 ---
 
+## 🌙 Current Context
+
+**Date:** Thursday, 31 December 2026 → transitioning into **2027**  
+**Time:** Night — JARVIS's HUD supports **dark/night themes** with live color theming, glow, scanlines, and parallax. The interface adapts to the hour, so as the year turns, JARVIS turns with it.
+
+---
+
 ## 🎯 What is JARVIS?
 
 JARVIS is a **real-time, voice-first personal AI assistant** that runs locally on your machine. It can hear, see, speak, and control your computer — all through natural voice conversation. Built on the **Gemini Live API** for ultra-low-latency native audio streaming, JARVIS delivers zero subscriptions and total digital autonomy.
@@ -30,6 +37,7 @@ JARVIS is a **real-time, voice-first personal AI assistant** that runs locally o
 
 | Feature | Description |
 |---------|-------------|
+| 🌙 **Night Mode** | Dark theme with live color theming, glow, scanlines, parallax — adapts to the hour |
 | 🎙️ **Voice Conversation** | Ultra-low latency via Gemini Live API — any language, instant response |
 | 🧠 **Computer Control** | Open/close apps, manage windows, volume, brightness, WiFi — all by voice |
 | 🔍 **Web Search & Browser** | Multi-mode search (news, research, price, compare) + tab control |
